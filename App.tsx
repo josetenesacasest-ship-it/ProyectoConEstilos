@@ -1,48 +1,45 @@
 
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, Button, Alert, StyleSheet } from 'react-native';
 
 export default function App() {
   return (
-    <View style={styles.screen}>
-      <View style={styles.card}>
-        <Text style={styles.tag}>MI PERFIL</Text>
-        <Text style={styles.name}>Ana Pérez</Text>
-        <Text style={styles.data}>Curso: Segundo BGU</Text>
-        <Text style={styles.data}>
-          Especialidad: Desarrollo de Software
-        </Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>¡Pon a prueba el botón!</Text>
+      <Text style={styles.description}>
+        Presiona para recibir un mensaje.
+      </Text>
+      <View style={styles.buttonBox}>
+        <Button
+          title="SALUDAR"
+          color="#FFFFFF"
+          onPress={() =>
+            Alert.alert('¡Hola!', 'Bienvenido a mi aplicación')
+          }
+        />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1, backgroundColor: '#FCE4EC',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
+  container: {
+    flex: 1, backgroundColor: '#E0F7FA',
+    justifyContent: 'center', alignItems: 'center',
+    padding: 22,
   },
-  card: {
-    width: '100%', maxWidth: 340,
-    backgroundColor: '#FFFFFF',
-    padding: 24,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: '#F48FB1',
-    elevation: 4,
+  title: {
+    fontSize: 24, fontWeight: 'bold',
+    color: '#006064', textAlign: 'center',
+    marginBottom: 10,
   },
-  tag: {
-    color: '#C2185B', fontSize: 13,
-    fontWeight: 'bold', letterSpacing: 2,
-    marginBottom: 12,
+  description: {
+    fontSize: 16, color: '#455A64',
+    textAlign: 'center', marginBottom: 22,
   },
-  name: {
-    color: '#880E4F', fontSize: 24,
-    fontWeight: 'bold', marginBottom: 16,
-  },
-  data: {
-    color: '#6D4C5A', fontSize: 16,
-    marginBottom: 9,
+  buttonBox: {
+    width: 220,
+    backgroundColor: '#00838F',
+    borderRadius: 10,
+    padding: 3, overflow: 'hidden',
   },
 });
